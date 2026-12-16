@@ -1,0 +1,9 @@
+POST http://localhost:3001/laptops
+Content-Type: application/json
+
+{
+  "marca": "Lenovo",
+  "procesador": "Intel core i5",
+  "memoria": "16 GB",
+  "disco": "1 TB"
+}
