@@ -9,9 +9,36 @@ app.use(express.json());
 // EndPoint POST -> Recibe un objeto laptop en el body (sin id). Imprime el body en consola y retorna el objeto recibido agregando un id fijo.
 app.post("/laptops", (req, res) => {
   console.log("-> Crear nueva latop");
-  req.body.id = siguienteId++;
-  laptops.push(req.body);
-  res.send(req.body);
+
+  const camposRequeridos = ["marca", "procesador", "memoria", "disco"];
+
+  if (!req.body || typeof req.body !== "object" || Array.isArray(req.body)) {
+    res.status(400).send("El cuerpo de la petición debe ser un objeto JSON");
+    return;
+  }
+
+  const camposInvalidos = camposRequeridos.filter(
+    (campo) =>
+      typeof req.body[campo] !== "string" || req.body[campo].trim() === "",
+  );
+
+  if (camposInvalidos.length > 0) {
+    res
+      .status(400)
+      .send("Datos inválidos o faltantes: " + camposInvalidos.join(", "));
+    return;
+  }
+
+  const nuevaLaptop = {
+    id: siguienteId++,
+    marca: req.body.marca.trim(),
+    procesador: req.body.procesador.trim(),
+    memoria: req.body.memoria.trim(),
+    disco: req.body.disco.trim(),
+  };
+
+  laptops.push(nuevaLaptop);
+  res.status(201).send(nuevaLaptop);
 });
 
 // Endpoint GET -> Busca en el array local la laptop por su id a travez de un Params.
