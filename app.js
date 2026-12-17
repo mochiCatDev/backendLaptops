@@ -82,6 +82,8 @@ app.get("/laptops", (req, res) => {
 });
 
 app.put("/laptops/:id", (req, res) => {
+  console.log("-> Actualizar latop");
+
   const index = obtenerIndexLaptop(req.params.id, laptops.length);
 
   if (index === -1)
@@ -97,6 +99,8 @@ app.put("/laptops/:id", (req, res) => {
 });
 
 app.delete("/laptops/:id", (req, res) => {
+  console.log("-> Eliminar latop");
+
   const index = obtenerIndexLaptop(req.params.id, laptops.length);
 
   if (index === -1)
