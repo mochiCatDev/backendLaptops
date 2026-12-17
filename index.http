@@ -1,0 +1,34 @@
+POST http://localhost:3001/laptops
+Content-Type: application/json
+
+{
+  "marca": "Lenovo",
+  "procesador": "Intel core i5",
+  "memoria": "32 GB",
+  "disco": "250 GB"
+}
+
+### Metodo GET - Query Params
+GET http://localhost:3001/laptops?id=1
+
+### Metodo GET - Params
+GET http://localhost:3001/laptops/5
+
+### Metodo GET - Todas las laptops
+GET http://localhost:3001/laptops
+
+### Metodo PUT - Actualizar computadora
+PUT http://localhost:3001/laptops/1
+Content-Type: application/json
+
+{
+  "id": 1,
+  "marca": "Lenovo",
+  "procesador": "Intel core i7",
+  "memoria": "64 GB",
+  "disco": "512 GB"
+}
+
+### Metodo DELETE - Eliminar computadora
+
+DELETE http://localhost:3001/laptops/1
