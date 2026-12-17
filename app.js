@@ -96,6 +96,20 @@ app.put("/laptops/:id", (req, res) => {
   });
 });
 
+app.delete("/laptops/:id", (req, res) => {
+  const index = obtenerIndexLaptop(req.params.id, laptops.length);
+
+  if (index === -1)
+    return res.status(404).json({ mensaje: "Laptop no encontrado" });
+
+  const [eliminado] = laptops.splice(index, 1);
+
+  res.json({
+    mensaje: "Laptop eliminado.",
+    laptop: eliminado,
+  });
+});
+
 app.listen(PUERTO, () => {
   console.log("Servidor está activo y escuchando...");
 });

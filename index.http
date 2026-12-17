@@ -28,3 +28,7 @@ Content-Type: application/json
   "memoria": "64 GB",
   "disco": "512 GB"
 }
+
+### Metodo DELETE - Eliminar computadora
+
+DELETE http://localhost:3001/laptops/1
