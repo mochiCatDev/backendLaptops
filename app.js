@@ -4,6 +4,12 @@ const PUERTO = 3001;
 let siguienteId = 1;
 let laptops = [];
 
+function obtenerIndexLaptop(id, totalLaptops) {
+  const index = Number(id) - 1;
+  if (!Number.isInteger(index) || index < 0 || index >= totalLaptops) return -1;
+  return index;
+}
+
 app.use(express.json());
 
 // EndPoint POST -> Recibe un objeto laptop en el body (sin id). Imprime el body en consola y retorna el objeto recibido agregando un id fijo.
@@ -73,6 +79,21 @@ app.get("/laptops", (req, res) => {
   }
 
   res.send(laptopEncontrada);
+});
+
+app.put("/laptops/:id", (req, res) => {
+  const index = obtenerIndexLaptop(req.params.id, laptops.length);
+
+  if (index === -1)
+    return res.status(404).json({ mensaje: "Laptop no encontrado." });
+
+  // const id = laptops[index].id; Esta linea me sirve si quiero mantener el mismo id
+  laptops[index] = req.body;
+  // laptops[index].id = id; Por el momento lo dejare como si fuera que al actualizar pues el id tambien lo hace
+  res.json({
+    mensaje: "Latop actualizado.",
+    laptop: laptops[index],
+  });
 });
 
 app.listen(PUERTO, () => {
