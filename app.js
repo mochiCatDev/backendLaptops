@@ -43,14 +43,13 @@ app.post("/laptops", (req, res) => {
 
 // Endpoint GET -> Busca en el array local la laptop por su id a travez de un Params.
 app.get("/laptops/:id", (req, res) => {
-  const id = Number(req.params.id);
   console.log("-> Consultar laptop por ID");
+
+  const id = Number(req.params.id);
   const laptopEncontrada = laptops.find((laptop) => laptop.id === id);
 
-  if (!laptopEncontrada) {
-    res.status(404).send("Computadora no encontrada");
-    return;
-  }
+  if (!laptopEncontrada)
+    return res.status(404).send("Computadora no encontrada");
 
   res.send(laptopEncontrada);
 });
