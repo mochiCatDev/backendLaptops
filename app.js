@@ -44,6 +44,7 @@ app.post("/laptops", (req, res) => {
   };
 
   laptops.push(nuevaLaptop);
+  console.log(nuevaLaptop); // Lo que pide el PDF, imprimir el objeto por consola.
   res.status(201).send(nuevaLaptop);
 });
 
@@ -71,6 +72,8 @@ app.get("/laptops", (req, res) => {
   }
 
   console.log("-> Consultar laptop por ID");
+  console.log("Parametro Query ID: " + id);
+
   const laptopEncontrada = laptops.find((laptop) => laptop.id === id);
 
   if (!laptopEncontrada) {
@@ -81,7 +84,11 @@ app.get("/laptops", (req, res) => {
   res.send(laptopEncontrada);
 });
 
+// EndPoint PUT -> Actualiza una laptop a travez de su id
 app.put("/laptops/:id", (req, res) => {
+  console.log("-> Actualizar latop");
+  console.log("Parametro ID: " + req.params.id);
+
   const index = obtenerIndexLaptop(req.params.id, laptops.length);
 
   if (index === -1)
@@ -96,18 +103,26 @@ app.put("/laptops/:id", (req, res) => {
   });
 });
 
+// EndPoint DELETE -> Elimina una laptop a travez de su id y no retorna nada si todo sale bien
 app.delete("/laptops/:id", (req, res) => {
+  console.log("-> Eliminar latop");
+  console.log("Parametro ID: " + req.params.id);
+
   const index = obtenerIndexLaptop(req.params.id, laptops.length);
 
   if (index === -1)
     return res.status(404).json({ mensaje: "Laptop no encontrado" });
 
-  const [eliminado] = laptops.splice(index, 1);
+  laptops.splice(index, 1);
 
-  res.json({
-    mensaje: "Laptop eliminado.",
-    laptop: eliminado,
-  });
+  //const [eliminado] = laptops.splice(index, 1);
+  // res.json({
+  //   mensaje: "Laptop eliminado.",
+  //   laptop: eliminado,
+  // });
+  // Comento este bloque de codigo por que segun el PDF pues no debo mandar nada
+
+  res.send("");
 });
 
 app.listen(PUERTO, () => {
