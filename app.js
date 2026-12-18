@@ -10,7 +10,13 @@ app.use(express.json());
 app.post("/laptops", (req, res) => {
   console.log("-> Crear nueva latop");
 
-  const camposRequeridos = ["marca", "procesador", "memoria", "disco"];
+  const camposRequeridos = [
+    "marca",
+    "procesador",
+    "memoria",
+    "disco",
+    "precio",
+  ];
 
   if (!req.body || typeof req.body !== "object" || Array.isArray(req.body)) {
     res.status(400).send("El cuerpo de la petición debe ser un objeto JSON");
@@ -35,6 +41,7 @@ app.post("/laptops", (req, res) => {
     procesador: req.body.procesador.trim(),
     memoria: req.body.memoria.trim(),
     disco: req.body.disco.trim(),
+    precio: req.body.precio.trim(),
   };
 
   laptops.push(nuevaLaptop);
@@ -95,6 +102,7 @@ app.put("/laptops/:id", (req, res) => {
     procesador: req.body.procesador,
     memoria: req.body.memoria,
     disco: req.body.disco,
+    precio: req.body.precio,
   };
 
   res.json({
